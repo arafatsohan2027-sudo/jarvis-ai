@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jarvis AI</title>
+<style>
+body {
+  background: #07111f;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 25px;
+}
+h1 { color: #00eaff; }
+.circle {
+  width: 150px;
+  height: 150px;
+  border: 3px solid #00eaff;
+  border-radius: 50%;
+  margin: 35px auto;
+  display: grid;
+  place-items: center;
+  font-size: 45px;
+  box-shadow: 0 0 30px #00eaff;
+}
+button {
+  background: #00bcd4;
+  color: black;
+  border: 0;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+#answer { margin-top: 25px; }
+</style>
+</head>
+<body>
+
+<h1>JARVIS AI</h1>
+<p>Your Personal Voice Assistant</p>
+
+<div class="circle">J</div>
+
+<button onclick="listen()">🎤 Speak to Jarvis</button>
+
+<p id="answer">Hello! I am Jarvis.</p>
+
+<script>
+function talk(message) {
+  document.getElementById("answer").innerText = message;
+  let speech = new SpeechSynthesisUtterance(message);
+  speech.lang = "en-US";
+  speechSynthesis.speak(speech);
+}
+
+function listen() {
+  const Speech = window.SpeechRecognition ||
+                window.webkitSpeechRecognition;
+
+  if (!Speech) {
+    talk("Please use Google Chrome browser.");
+    return;
+  }
+
+  let recognition = new Speech();
+  recognition.lang = "en-US";
+  recognition.start();
+
+  recognition.onresult = function(event) {
+    let command = event.results[0][0].transcript.toLowerCase();
+
+    if (command.includes("hello")) {
+      talk("Hello! How can I help you?");
+    } else if (command.includes("time")) {
+      talk("The time is " + new Date().toLocaleTimeString());
+    } else if (command.includes("date")) {
+      talk("Today is " + new Date().toDateString());
+    } else {
+      talk("I heard you say " + command);
+    }
+  };
+}
+</script>
+
+</body>
+</html>
